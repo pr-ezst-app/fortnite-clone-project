@@ -56,7 +56,7 @@ function NavBar({ active, setScreen }: { active: Screen; setScreen: (s: Screen) 
           <div className="w-8 h-8 bg-amber flex items-center justify-center clip-corner-sm">
             <span className="text-black font-orbitron font-black text-xs">WE</span>
           </div>
-          <span className="font-orbitron font-black text-amber tracking-widest text-sm animate-flicker">WARZONE ELITE</span>
+          <span className="font-orbitron font-black text-amber tracking-widest text-sm animate-flicker">FORTNITE</span>
         </div>
 
         <div className="flex items-center gap-1">
@@ -109,7 +109,7 @@ function LobbyScreen({ setScreen }: { setScreen: (s: Screen) => void }) {
             <span className="font-inter text-amber/80 text-xs tracking-[0.3em] uppercase">Season 7 — Phantom Protocol</span>
           </div>
           <h1 className="font-orbitron font-black text-7xl text-white leading-none mb-2 glow-text">
-            WARZONE<br /><span className="text-amber">ELITE</span>
+            FORT<br /><span className="text-amber">NITE</span>
           </h1>
           <p className="font-rajdhani text-white/60 text-lg mb-10 tracking-wide">100 players. One survivor. Infinite glory.</p>
 
