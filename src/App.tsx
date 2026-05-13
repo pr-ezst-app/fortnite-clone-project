@@ -308,9 +308,14 @@ function ShopScreen() {
 }
 
 function GameplayScreen({ setScreen }: { setScreen: (s: Screen) => void }) {
-  const [finding, setFinding] = useState(false);
+  const [joined, setJoined] = useState(false);
   const [mode, setMode] = useState('Battle Royale');
   const modes = ['Battle Royale', 'Ranked', 'Duo Clash', 'Tactical Ops', 'Blitz'];
+
+  const handleJoin = () => {
+    setJoined(true);
+    setTimeout(() => setJoined(false), 4000);
+  };
 
   return (
     <div className="relative h-screen overflow-hidden" style={{ background: '#050505' }}>
@@ -336,7 +341,7 @@ function GameplayScreen({ setScreen }: { setScreen: (s: Screen) => void }) {
         </div>
 
         <div className="grid grid-cols-3 gap-6 mb-12 w-full max-w-2xl px-8">
-          {[{ icon: 'Users', label: '100 Players', sub: 'Per match' }, { icon: 'Map', label: 'Phantom Isle', sub: 'Current map' }, { icon: 'Clock', label: '~25 min', sub: 'Match duration' }].map((info) => (
+          {[{ icon: 'Users', label: '100 Players', sub: 'Per match' }, { icon: 'Map', label: 'Phantom Isle', sub: 'Current map' }, { icon: 'Wifi', label: '0 ms ping', sub: 'Your connection' }].map((info) => (
             <div key={info.label} className="glass-panel clip-corner p-4 text-center">
               <Icon name={info.icon} size={24} className="text-amber mx-auto mb-2" />
               <div className="font-rajdhani font-bold text-white">{info.label}</div>
@@ -345,20 +350,19 @@ function GameplayScreen({ setScreen }: { setScreen: (s: Screen) => void }) {
           ))}
         </div>
 
-        {!finding ? (
-          <button onClick={() => setFinding(true)} className="btn-primary h-16 w-64 clip-corner text-base animate-pulse-amber">
-            FIND MATCH
+        {!joined ? (
+          <button onClick={handleJoin} className="btn-primary h-16 w-64 clip-corner text-base animate-pulse-amber">
+            JOIN NOW
           </button>
         ) : (
-          <div className="text-center">
+          <div className="text-center animate-fade-in-up">
             <div className="glass-panel-bright clip-corner px-16 py-6 mb-4 glow-amber">
-              <div className="font-orbitron text-amber font-bold text-lg mb-1 animate-pulse">SEARCHING...</div>
-              <div className="font-inter text-white/50 text-sm">Finding players · 00:08</div>
-              <div className="mt-4 h-1 w-48 bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-amber rounded-full w-full" />
+              <div className="w-8 h-8 bg-amber rounded-full flex items-center justify-center mx-auto mb-3">
+                <Icon name="Check" size={18} className="text-black" />
               </div>
+              <div className="font-orbitron text-amber font-bold text-lg mb-1">JOINED!</div>
+              <div className="font-inter text-white/50 text-sm">0 ms · Match found instantly</div>
             </div>
-            <button onClick={() => setFinding(false)} className="btn-secondary text-xs px-6 py-2">CANCEL</button>
           </div>
         )}
       </div>
